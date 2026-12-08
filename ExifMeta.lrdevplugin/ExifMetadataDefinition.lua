@@ -14,5 +14,5 @@ end
 
 return {
   metadataFieldsForPhotos = defs,
-  schemaVersion = 1,  -- bump whenever the field list changes
+  schemaVersion = 2,  -- bump whenever the field list changes
 }
