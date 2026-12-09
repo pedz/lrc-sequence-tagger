@@ -47,9 +47,9 @@ end
 
 -- Runs ExifTool on one chunk of photos; returns table: path -> record.
 local function readChunk( exiftool, photos, tmpDir, stamp )
-  local argFile = LrPathUtils.child( tmpDir, 'exifmeta_args_' .. stamp .. '.txt' )
-  local outFile = LrPathUtils.child( tmpDir, 'exifmeta_out_' .. stamp .. '.json' )
-  local errFile = LrPathUtils.child( tmpDir, 'exifmeta_err_' .. stamp .. '.txt' )
+  local argFile = LrPathUtils.child( tmpDir, 'seq_tag_args_' .. stamp .. '.txt' )
+  local outFile = LrPathUtils.child( tmpDir, 'seq_tag_out_' .. stamp .. '.json' )
+  local errFile = LrPathUtils.child( tmpDir, 'seq_tag_err_' .. stamp .. '.txt' )
 
   local lines = {}
   for _, photo in ipairs( photos ) do
@@ -104,13 +104,13 @@ local function run( context )
   local catalog = LrApplication.activeCatalog()
   local photos = catalog:getTargetPhotos()
   if #photos == 0 then
-    LrDialogs.message( 'ExifMeta', 'No photos selected.', 'info' )
+    LrDialogs.message( 'SequenceTagger', 'No photos selected.', 'info' )
     return
   end
 
   local exiftool = findExiftool()
   if not exiftool then
-    LrDialogs.message( 'ExifMeta',
+    LrDialogs.message( 'SequenceTagger',
       'ExifTool was not found in ' .. table.concat( EXIFTOOL_CANDIDATES, ', ' ) ..
       '. Edit EXIFTOOL_CANDIDATES in ReadExif.lua.', 'critical' )
     return
@@ -167,7 +167,7 @@ local function run( context )
     msg = msg .. string.format( '\n%d had no ExifTool result (missing file?).', failed )
   end
   if firstError then msg = msg .. '\n' .. firstError end
-  LrDialogs.message( 'ExifMeta', msg, failed > 0 and 'warning' or 'info' )
+  LrDialogs.message( 'SequenceTagger', msg, failed > 0 and 'warning' or 'info' )
 end
 
-LrFunctionContext.postAsyncTaskWithContext( 'ExifMeta', run )
+LrFunctionContext.postAsyncTaskWithContext( 'SequenceTagger', run )

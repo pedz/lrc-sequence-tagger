@@ -7,7 +7,7 @@ for _, f in ipairs( fields ) do
 end
 
 return {
-  title = 'ExifTool',
-  id = 'exifmetaTagset',
+  title = 'Sequence Tagger',
+  id = 'SequenceTaggerTagset',
   items = items,
 }
