@@ -9,10 +9,10 @@ local LrTasks           = import 'LrTasks'
 
 -- Jeffrey Friedl's JSON.lua must sit in this plugin folder.
 local JSON   = require 'JSON'
-local fields = require 'ExifFields'
+local fields = require 'SequenceTaggerFields'
 
-local log = LrLogger( 'ExifMeta' )
-log:enable( 'logfile' )  -- ~/Documents/LrClassicLogs/ExifMeta.log
+local log = LrLogger( 'SequenceTagger' )
+log:enable( 'logfile' )  -- ~/Documents/LrClassicLogs/SequenceTagger.log
 
 local CHUNK = 200  -- photos per ExifTool run / catalog write
 

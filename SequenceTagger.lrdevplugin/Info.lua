@@ -2,11 +2,11 @@ return {
   LrSdkVersion = 10.0,
   LrSdkMinimumVersion = 6.0,
 
-  LrToolkitIdentifier = 'com.perry.exifmeta',
-  LrPluginName = 'ExifMeta',
+  LrToolkitIdentifier = 'com.why-not-photography.sequencetagger',
+  LrPluginName = 'Sequence Tagger',
 
-  LrMetadataProvider = 'ExifMetadataDefinition.lua',
-  LrMetadataTagsetFactory = 'ExifTagset.lua',
+  LrMetadataProvider = 'SequenceTaggerMetadataDefinition.lua',
+  LrMetadataTagsetFactory = 'SequenceTaggerTagset.lua',
 
   LrLibraryMenuItems = {
     {

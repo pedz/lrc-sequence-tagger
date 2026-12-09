@@ -1,4 +1,4 @@
-local fields = require 'ExifFields'
+local fields = require 'SequenceTaggerFields'
 
 local defs = {}
 for _, f in ipairs( fields ) do

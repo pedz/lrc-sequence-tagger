@@ -4,10 +4,10 @@ Single source of truth: one entry per custom metadata field.
   id    = LrC field id (letters/digits only, must be unique)
   tag   = ExifTool tag name to read (no group prefix; see note below)
   title = label shown in LrC
-  derived = Does not come from exiftool but is computed.
+  derived = Does not come from ExifTool but is computed.
 
 To add a field: add a group here, then bump schemaVersion in
-ExifMetadataDefinition.lua and reload the plugin.
+SequenceTaggerMetadataDefinition.lua and reload the plugin.
 
 Find real tag names for your files with:
 
@@ -58,7 +58,7 @@ AEBShotCount
 
 FocusBracketing
   Can be Enable, On, Disable, or Off depending upon which field
-  exiftool reports.  It appears to consistently report On and Off.
+  ExifTool reports.  It appears to consistently report On and Off.
 
 FocusBracketingImageCount
   How many shots should be in the sequence.  Note that the user can do
@@ -86,87 +86,87 @@ SelfTimer
 
 return {
     {
-        id = 'exifMake',
+        id = 'stMake',
         tag = 'Make',
         title = 'Make'
     },
     {
-        id = 'exifModel',
+        id = 'stModel',
         tag = 'Model',
         title = 'Model'
     },
     {
-        id = 'exifCanonExposureMode',
+        id = 'stCanonExposureMode',
         tag = 'CanonExposureMode',
         title = 'Canon Exposure Mode'
     },
     {
-        id = 'exifImageUniqueID',
+        id = 'stImageUniqueID',
         tag = 'ImageUniqueID',
         title = 'Image Unique ID'
     },
     {
-        id = 'exifSubSecDateTimeOriginal',
+        id = 'stSubSecDateTimeOriginal',
         tag = 'SubSecDateTimeOriginal',
         title = 'Sub-second Date Time Original'
     },
     {
-        id = 'exifBracketMode',
+        id = 'stBracketMode',
         tag = 'BracketMode',
         title = 'Bracket Mode'
     },
     {
-        id = 'exifBurstShotNumber',
+        id = 'stBurstShotNumber',
         tag = 'BurstShotNumber',
         title = 'Burst Shot Number'
     },
     {
-        id = 'exifAEBBracketValue',
+        id = 'stAEBBracketValue',
         tag = 'AEBBracketValue',
         title = 'AEB Bracket Value'
     },
     {
-        id = 'exifAEBSequence',
+        id = 'stAEBSequence',
         tag = 'AEBSequence',
         title = 'AEB Sequence'
     },
     {
-        id = 'exifAEBShotCount',
+        id = 'stAEBShotCount',
         tag = 'AEBShotCount',
         title = 'AEB Shot Count'
     },
     {
-        id = 'exifFocusBracketing',
+        id = 'stFocusBracketing',
         tag = 'FocusBracketing',
         title = 'Focus Bracketing'
     },
     {
-        id = 'exifFocusBracketingImageCount',
+        id = 'stFocusBracketingImageCount',
         tag = 'FocusBracketingImageCount',
         title = 'Focus Bracketing Image Count'
     },
     {
-        id = 'exifWBBracketMode',
+        id = 'stWBBracketMode',
         tag = 'WBBracketMode',
         title = 'WB Bracket Mode'
     },
     {
-        id = 'exifWBBracketValueAB',
+        id = 'stWBBracketValueAB',
         tag = 'WBBracketValueAB',
         title = 'WB Bracket Value AB'
     },
     {
-        id = 'exifWBBracketValueGM',
+        id = 'stWBBracketValueGM',
         tag = 'WBBracketValueGM',
         title = 'WB Bracket Value GM'
     },
     {
-        id = 'exifContinuousDrive',
+        id = 'stContinuousDrive',
         tag = 'ContinuousDrive',
         title = 'Continuous Drive'
     },
     {
-        id = 'exifSelfTimer',
+        id = 'stSelfTimer',
         tag = 'SelfTimer',
         title = 'Self Timer'
     },

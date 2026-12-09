@@ -1,0 +1,44 @@
+#+TITLE: Sequence Tagger
+#+AUTHOR: Perry Smith
+
+* What it is
+A Lightroom Classic (LrC) plugin that reads camera metadata with
+ExifTool and labels burst, bracket and focus-stack sequences so you
+can filter and search them in LrC.
+
+LrC's own stacking can't be driven by plugins on existing photos,
+so this plugin writes searchable custom metadata fields instead.
+
+*Status:* early development, not yet tested widely.
+
+* How it works
+Two steps, run from the Library menu:
+
+1. *Fetch* runs ExifTool on the selected photos and stores tags
+   (make, model, bracket mode, burst shot number, and so on) in
+   custom metadata fields.
+2. *Group* reads those stored fields for a whole folder or
+   collection, sorts by capture time, and writes:
+   - Sequence ID, Sequence Type, Sequence Position,
+     Sequence Size and Sequence Status.
+
+Sequence types: Single, Focus Bracket, Auto Exp Brkt,
+L Continuous, H Continuous, H+ Continuous.
+
+* Requirements
+- Lightroom Classic with the SDK (plugins are written in Lua)
+- [[https://exiftool.org][ExifTool]] (current version recommended)
+- Jeffrey Friedl's =JSON.lua=, downloaded separately and placed in
+  the plugin folder (check its license before redistributing)
+
+* Install
+1. Clone this repository.
+2. Add =JSON.lua= to =SequenceTagger.lrdevplugin/=.
+3. In LrC: File > Plug-in Manager > Add, and choose the
+   =SequenceTagger.lrdevplugin= folder.
+
+* Supported cameras
+Developed against Canon R5 Mark II and R1 files, which write
+=BurstShotNumber=. Position detection currently relies on that tag.
+Support for other cameras means adding a rule in one function; see
+the code
