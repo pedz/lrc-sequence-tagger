@@ -1,11 +1,12 @@
--- Single source of truth: one entry per custom metadata field.
---   id    = LrC field id (letters/digits only, must be unique)
---   tag   = ExifTool tag name to read (no group prefix; see note below)
---   title = label shown in LrC
---
 --[[
 
-To add a field: add a line here, then bump schemaVersion in
+Single source of truth: one entry per custom metadata field.
+  id    = LrC field id (letters/digits only, must be unique)
+  tag   = ExifTool tag name to read (no group prefix; see note below)
+  title = label shown in LrC
+  derived = Does not come from exiftool but is computed.
+
+To add a field: add a group here, then bump schemaVersion in
 ExifMetadataDefinition.lua and reload the plugin.
 
 Find real tag names for your files with:
@@ -15,7 +16,6 @@ Find real tag names for your files with:
 Without -G, ExifTool JSON keys have no group, so if two groups share a
 tag name the later one wins. Use a unique tag or add -G handling.
 
-
 Make
 Model
   fields are pulled in for non-burst mode reasons.  LrC does not
@@ -23,6 +23,19 @@ Model
   they are not pulled in with the Synchronize folder.  Pulling the
   fields in here gives at least some way to get the true Make and
   Model of the device into LrC for sorting and filtering purposes.
+
+CanonExposureMode
+  This field is included so that Bulb exposures can be found.  The
+  other possible values are Easy, Program AE, Shutter speed priority
+  AE, Aperture-priority AE, Manual, Depth-of-field AE, M-Dep, and
+  Flexible-priority AE,
+
+ImageUniqueID
+  Needed maybe for sorting
+
+SubSecDateTimeOriginal
+  Also needed for sorting.  Note that this field includes the TZ on
+  the R5m2 at least!
 
 BracketMode
   values are Off, AEB, and WB for the R5m2.  ISO and FEB (flash
@@ -68,6 +81,7 @@ SelfTimer
   delay with C is used.  This field is not used for anything but it
   along with the ContinuousDrive field completes all the ways that the
   drive can be set.
+
 ]]
 
 return {
@@ -80,6 +94,21 @@ return {
         id = 'exifModel',
         tag = 'Model',
         title = 'Model'
+    },
+    {
+        id = 'exifCanonExposureMode',
+        tag = 'CanonExposureMode',
+        title = 'Canon Exposure Mode'
+    },
+    {
+        id = 'exifImageUniqueID',
+        tag = 'ImageUniqueID',
+        title = 'Image Unique ID'
+    },
+    {
+        id = 'exifSubSecDateTimeOriginal',
+        tag = 'SubSecDateTimeOriginal',
+        title = 'Sub-second Date Time Original'
     },
     {
         id = 'exifBracketMode',

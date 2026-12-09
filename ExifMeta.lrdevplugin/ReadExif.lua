@@ -63,7 +63,9 @@ local function readChunk( exiftool, photos, tmpDir, stamp )
 
   local tagArgs = {}
   for _, f in ipairs( fields ) do
-    tagArgs[ #tagArgs + 1 ] = '-' .. f.tag
+    if f.tag then
+      tagArgs[ #tagArgs + 1 ] = '-' .. f.tag
+    end
   end
 
   local cmd = table.concat( {
@@ -141,8 +143,10 @@ local function run( context )
           local rec = byPath[ photo:getRawMetadata( 'path' ) ]
           if rec then
             for _, f in ipairs( fields ) do
-              local v = rec[ f.tag ]
-              photo:setPropertyForPlugin( _PLUGIN, f.id, v ~= nil and valueToString( v ) or nil )
+              if f.tag then
+                local v = rec[ f.tag ]
+                photo:setPropertyForPlugin( _PLUGIN, f.id, v ~= nil and valueToString( v ) or nil )
+              end
             end
             updated = updated + 1
           else
