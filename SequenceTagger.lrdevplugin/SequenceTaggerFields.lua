@@ -1,10 +1,11 @@
 --[[
 
 Single source of truth: one entry per custom metadata field.
-  id    = LrC field id (letters/digits only, must be unique)
-  tag   = ExifTool tag name to read (no group prefix; see note below)
-  title = label shown in LrC
+  id      = LrC field id (letters/digits only, must be unique)
+  tag     = ExifTool tag name to read (no group prefix; see note below)
+  title   = label shown in LrC
   derived = Does not come from ExifTool but is computed.
+  numeric = True on the Exif fields that need to be converted.
 
 To add a field: add a group here, then bump schemaVersion in
 SequenceTaggerMetadataDefinition.lua and reload the plugin.
@@ -82,92 +83,140 @@ SelfTimer
   along with the ContinuousDrive field completes all the ways that the
   drive can be set.
 
+Sequence ID
+  A unique id per sequence.  Currently a copy of SubSecDateTimeOriginal.
+
+Sequence Type
+  One of "Single", "Focus Bracket", "Auto Exp Brk", "Continuous,
+  High", "Continuous, High+", or "Continuous, Low".  Note that the
+  "Continuous, ..." fields are copied from the ContinuousDrive Exif
+  attribute and so they may change with the camera model.
+
+Sequence Position
+  A 1 based sequence taken from such fields as BurstShotNumber.
+
+Sequence Size
+  The expected number of shots in the sequence.  Taken from such
+  fields as FocusBracketingImageCount.
+
+Sequence Status
+  Values of either "Complete" when the sequence contains all of the
+  expected shots or "Short" when it does not.
+
 ]]
 
 return {
     {
-        id = 'stMake',
-        tag = 'Make',
+        id    = 'stMake',
+        tag   = 'Make',
         title = 'Make'
     },
     {
-        id = 'stModel',
-        tag = 'Model',
+        id    = 'stModel',
+        tag   = 'Model',
         title = 'Model'
     },
     {
-        id = 'stCanonExposureMode',
-        tag = 'CanonExposureMode',
+        id    = 'stCanonExposureMode',
+        tag   = 'CanonExposureMode',
         title = 'Canon Exposure Mode'
     },
     {
-        id = 'stImageUniqueID',
-        tag = 'ImageUniqueID',
+        id    = 'stImageUniqueID',
+        tag   = 'ImageUniqueID',
         title = 'Image Unique ID'
     },
     {
-        id = 'stSubSecDateTimeOriginal',
-        tag = 'SubSecDateTimeOriginal',
+        id    = 'stSubSecDateTimeOriginal',
+        tag   = 'SubSecDateTimeOriginal',
         title = 'Sub-second Date Time Original'
     },
     {
-        id = 'stBracketMode',
-        tag = 'BracketMode',
+        id    = 'stBracketMode',
+        tag   = 'BracketMode',
         title = 'Bracket Mode'
     },
     {
-        id = 'stBurstShotNumber',
-        tag = 'BurstShotNumber',
-        title = 'Burst Shot Number'
+        id      = 'stBurstShotNumber',
+        tag     = 'BurstShotNumber',
+        title   = 'Burst Shot Number',
+        numeric = true
     },
     {
-        id = 'stAEBBracketValue',
-        tag = 'AEBBracketValue',
+        id    = 'stAEBBracketValue',
+        tag   = 'AEBBracketValue',
         title = 'AEB Bracket Value'
     },
     {
-        id = 'stAEBSequence',
-        tag = 'AEBSequence',
+        id    = 'stAEBSequence',
+        tag   = 'AEBSequence',
         title = 'AEB Sequence'
     },
     {
-        id = 'stAEBShotCount',
-        tag = 'AEBShotCount',
+        -- This is not numeric.  e.g. "3 shots"
+        id    = 'stAEBShotCount',
+        tag   = 'AEBShotCount',
         title = 'AEB Shot Count'
     },
     {
-        id = 'stFocusBracketing',
-        tag = 'FocusBracketing',
+        id    = 'stFocusBracketing',
+        tag   = 'FocusBracketing',
         title = 'Focus Bracketing'
     },
     {
-        id = 'stFocusBracketingImageCount',
-        tag = 'FocusBracketingImageCount',
-        title = 'Focus Bracketing Image Count'
+        id      = 'stFocusBracketingImageCount',
+        tag     = 'FocusBracketingImageCount',
+        title   = 'Focus Bracketing Image Count',
+        numeric = true
     },
     {
-        id = 'stWBBracketMode',
-        tag = 'WBBracketMode',
+        id    = 'stWBBracketMode',
+        tag   = 'WBBracketMode',
         title = 'WB Bracket Mode'
     },
     {
-        id = 'stWBBracketValueAB',
-        tag = 'WBBracketValueAB',
+        id    = 'stWBBracketValueAB',
+        tag   = 'WBBracketValueAB',
         title = 'WB Bracket Value AB'
     },
     {
-        id = 'stWBBracketValueGM',
-        tag = 'WBBracketValueGM',
+        id    = 'stWBBracketValueGM',
+        tag   = 'WBBracketValueGM',
         title = 'WB Bracket Value GM'
     },
     {
-        id = 'stContinuousDrive',
-        tag = 'ContinuousDrive',
+        id    = 'stContinuousDrive',
+        tag   = 'ContinuousDrive',
         title = 'Continuous Drive'
     },
     {
-        id = 'stSelfTimer',
-        tag = 'SelfTimer',
+        id    = 'stSelfTimer',
+        tag   = 'SelfTimer',
         title = 'Self Timer'
+    },
+    {
+        id      = 'stID',
+        title   = 'Sequence ID',
+        derived = true
+    },
+    {
+        id      = 'stType',
+        title   = 'Sequence Type',
+        derived = true
+    },
+    {
+        id      = 'stPosition',
+        title   = 'Sequence Position',
+        derived = true
+    },
+    {
+        id      = 'stSize',
+        title   = 'Sequence Size',
+        derived = true
+    },
+    {
+        id      = 'stStatus',
+        title   = 'Sequence Status',
+        derived = true
     },
 }
