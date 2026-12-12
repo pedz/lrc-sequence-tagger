@@ -2,17 +2,14 @@ local LrApplication     = import 'LrApplication'
 local LrDialogs         = import 'LrDialogs'
 local LrFileUtils       = import 'LrFileUtils'
 local LrFunctionContext = import 'LrFunctionContext'
-local LrLogger          = import 'LrLogger'
 local LrPathUtils       = import 'LrPathUtils'
 local LrProgressScope   = import 'LrProgressScope'
 local LrTasks           = import 'LrTasks'
 
--- Jeffrey Friedl's JSON.lua must sit in this plugin folder.
-local JSON   = require 'JSON'
-local fields = require 'SequenceTaggerFields'
-
-local log = LrLogger( 'SequenceTagger' )
-log:enable( 'logfile' )  -- ~/Documents/LrClassicLogs/SequenceTagger.log
+local JSON      = require 'JSON'
+local fields    = require 'SequenceTaggerFields'
+local log       = require 'Logger'
+local runLogged = require 'RunLogged'
 
 local CHUNK = 200  -- photos per ExifTool run / catalog write
 
@@ -100,7 +97,7 @@ local function readChunk( exiftool, photos, tmpDir, stamp )
   return byPath
 end
 
-local function run( context )
+local function readExif( context )
   local catalog = LrApplication.activeCatalog()
   local photos = catalog:getTargetPhotos()
   if #photos == 0 then
@@ -144,7 +141,11 @@ local function run( context )
           if rec then
             for _, f in ipairs( fields ) do
               if f.tag then
-                local v = rec[ f.tag ]
+                local key = f.tag:gsub( '#', '' )
+                local v = rec[ key ]
+                if v ~= nil and f.cvt then
+                  v = f.cvt( v )
+                end
                 photo:setPropertyForPlugin( _PLUGIN, f.id, v ~= nil and valueToString( v ) or nil )
               end
             end
@@ -153,7 +154,7 @@ local function run( context )
             failed = failed + 1
           end
         end
-      end )
+                                                            end )
     end
 
     done = done + #chunk
@@ -170,4 +171,4 @@ local function run( context )
   LrDialogs.message( 'SequenceTagger', msg, failed > 0 and 'warning' or 'info' )
 end
 
-LrFunctionContext.postAsyncTaskWithContext( 'SequenceTagger', run )
+runLogged('ReadExif', readExif)

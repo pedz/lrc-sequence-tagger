@@ -8,12 +8,18 @@ return {
   LrMetadataProvider = 'SequenceTaggerMetadataDefinition.lua',
   LrMetadataTagsetFactory = 'SequenceTaggerTagset.lua',
 
+  LrPluginInfoProvider = 'PluginInfoProvider.lua',
+
   LrLibraryMenuItems = {
     {
       title = 'Read EXIF with ExifTool (selected photos)',
       file = 'ReadExif.lua',
     },
+    {
+      title = 'Build Sequence Fields',
+      file = 'BuildFields.lua',
+    },
   },
 
-  VERSION = { major = 0, minor = 1, revision = 0 },
+  VERSION = { major = 1, minor = 0, revision = 0 },
 }

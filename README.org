@@ -1,44 +1,104 @@
 #+TITLE: Sequence Tagger
 #+AUTHOR: Perry Smith
 
-* What it is
-A Lightroom Classic (LrC) plugin that reads camera metadata with
-ExifTool and labels burst, bracket and focus-stack sequences so you
-can filter and search them in LrC.
+Sequence Tagger is a Lightroom Classic (LrC) plugin that discovers
+sequences of shots and labels them.  Currently it discovers Flash
+Bracket sequences, Automatic Exposure Bracket sequences, and sequences
+shot in Low, High, and High+ drive mode.  The fields for White Balance
+bracketing are retrieved but not utilized yet due to lack of
+experience.
 
-LrC's own stacking can't be driven by plugins on existing photos,
-so this plugin writes searchable custom metadata fields instead.
-
-*Status:* early development, not yet tested widely.
+*Status:* early development, not yet tested widely.  Tested only on an
+Apple Silicon MBP running macOS 27, LrC 16, exiftool 13.65 installed
+via brew into /opt/homebrew/bin/exiftool
 
 * How it works
-Two steps, run from the Library menu:
+Two entry points that are run from the Library menu:
 
-1. *Fetch* runs ExifTool on the selected photos and stores tags
-   (make, model, bracket mode, burst shot number, and so on) in
-   custom metadata fields.
-2. *Group* reads those stored fields for a whole folder or
-   collection, sorts by capture time, and writes:
-   - Sequence ID, Sequence Type, Sequence Position,
-     Sequence Size and Sequence Status.
+1. *Read EXIF with ExifTool (selected photos)* runs ExifTool on the
+   selected photos and stores tags in custom metadata fields:
 
-Sequence types: Single, Focus Bracket, Auto Exp Brkt,
-L Continuous, H Continuous, H+ Continuous.
+   - AEBBracketValue
+   - AEBSequence
+   - AEBShotCount
+   - BracketMode
+   - BurstShotNumber
+   - CanonExposureMode
+   - ContinuousDrive
+   - FocusBracketing
+   - FocusBracketingImageCount
+   - ImageUniqueID
+   - Make
+   - Model
+   - SelfTimer
+   - SubSecDateTimeOriginal
+   - WBBracketMode
+   - WBBracketValueAB
+   - WBBracketValueGM
+
+   The code is written so that more fields can easily be added if
+   necessary.  Indeed, the first git commit in this repo has just a
+   very simple version with some arbitrary fields.
+ 
+2. *Build Sequence Fields* reads those stored fields for a whole
+   folder or collection.  Note that subfolders are *not* included.
+   Also note that the filter of the Filter Bar is *not* applied (at
+   least it doesn't seem to be from my limited testing).  Write these
+   metadata fields:
+   - Sequence ID :: Set on all the photos for the same sequence.  The
+     field is the last four digits of the camera's serial number along
+     with the SubSecDateTimeOriginal field with the timezone removed
+     as well as all of the separators like ':', '/', and ' ' for the
+     first image in the sequence (which may not be position 1 if
+     images have been deleted or lost).
+   - Sequence Type :: Currently has the following possible values:
+     - 10s, Custom :: The firmware I have currently has a bug in it
+       (IMHO).  The Timer Delay with the C sleeps for 10 seconds and
+       then takes a programmed number of shots using L, H, or H+
+       speed.  Unfortunately these images are labeled as Single
+       incorrectly so the code currently labels the sequence as 10s,
+       Custom which is the value of the SelfTimer Exif field.
+     - Auto Exp Brk :: A sequence taken via AEB bracketing.
+     - Continuous, L :: A sequence of images taken in low speed mode.
+     - Continuous, H :: A sequence of images taken in high speed mode.
+     - Continuous, H+ :: A sequence of images taken in high speed plus
+       mode.
+     - Focus Bracket :: A sequence of images taken via the Focus
+       Bracketing mode.
+     - Single :: A shot not taken in any of the modes above
+     Note that in the Continuous cases this field is set to whatever
+     the value of ContinuousDrive is so those values may differ on
+     various camera models.
+   - Sequence Position :: Taken from BurstShotNumber
+   - Sequence Size :: This is the expected number of images in the
+     sequence.  For Focus Bracket sequences, it is the value of
+     FocusBracketingImageCount.  For AEBSequences, it is the value of
+     AEBShotCount.  For ContinuousDrive, it is the max value of the
+     BurstShotNumber field within the sequence.
+   - Sequence Status :: A status of the sequence with two values:
+     - Complete :: The number of images in the sequence matches the
+       Sequence Size value
+     - Short ::  The number of images in the sequence does not match
+       the Sequence Size value
 
 * Requirements
-- Lightroom Classic with the SDK (plugins are written in Lua)
-- [[https://exiftool.org][ExifTool]] (current version recommended)
-- Jeffrey Friedl's =JSON.lua=, downloaded separately and placed in
-  the plugin folder (check its license before redistributing)
+- Lightroom Classic
+- [[https://exiftool.org][ExifTool]] Currently found in '/opt/homebrew/bin/exiftool',
+  '/usr/local/bin/exiftool', or '/usr/bin/exiftool',
+
 
 * Install
 1. Clone this repository.
-2. Add =JSON.lua= to =SequenceTagger.lrdevplugin/=.
-3. In LrC: File > Plug-in Manager > Add, and choose the
-   =SequenceTagger.lrdevplugin= folder.
+2. In LrC: File > Plug-in Manager > Add, and choose the
+   SequenceTagger.lrdevplugin directory within this repo.
 
 * Supported cameras
 Developed against Canon R5 Mark II and R1 files, which write
 =BurstShotNumber=. Position detection currently relies on that tag.
 Support for other cameras means adding a rule in one function; see
 the code
+
+* Please Discuss
+This repo has discussions enabled and that will be the best place to
+ask for enhancements or questions about the plug-in.  Issues and Pull
+Requests are welcomed.

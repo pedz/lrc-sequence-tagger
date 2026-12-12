@@ -1,6 +1,7 @@
 local fields = require 'SequenceTaggerFields'
 
 local defs = {}
+
 for _, f in ipairs( fields ) do
   defs[ #defs + 1 ] = {
     id = f.id,
@@ -14,5 +15,5 @@ end
 
 return {
   metadataFieldsForPhotos = defs,
-  schemaVersion = 6,  -- bump whenever the field list changes
+  schemaVersion = 8,  -- bump whenever the field list changes
 }
