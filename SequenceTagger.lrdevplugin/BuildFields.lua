@@ -266,10 +266,17 @@ local function writeDerivedProperties( recs )
     for _, field in ipairs( fields ) do
       local id = field.id
       if field.derived then
+        local v = rec[id]
         if field.numeric then
-          rec[id] = tostring( rec[id] )
+          v = v ~= nil and tostring( v ) or nil
         end
-        photo:setPropertyForPlugin( _PLUGIN, id, rec[id] )
+        if v == 'nil' then      -- to fix a previous bug
+          v = nil
+        end
+        if v ~= nil and f.cvt then
+          v = f.cvt( v )
+        end
+        photo:setPropertyForPlugin( _PLUGIN, id, v )
       end
     end
   end

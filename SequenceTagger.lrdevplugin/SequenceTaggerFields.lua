@@ -62,7 +62,7 @@ AEBShotCount
 
 FocusBracketing
   Can be Enable, On, Disable, or Off depending upon which field
-  ExifTool reports.  It appears to consistently report On and Off.
+  ExifTool reports.  These are merged into On or Off
 
 FocusBracketingImageCount
   How many shots should be in the sequence.  Note that the user can do
@@ -170,7 +170,17 @@ local fields =  {
   {
     id    = 'stFocusBracketing',
     tag   = 'FocusBracketing',
-    title = 'Focus Bracketing'
+    title = 'Focus Bracketing',
+    cvt = function ( s )
+      if s == 'Disable' then
+        return 'Off'
+      elseif s == 'Enable' then
+        return 'On'
+      else
+        return s
+      end
+    end
+    
   },
   {
     id      = 'stFocusBracketingImageCount',
