@@ -273,8 +273,8 @@ local function writeDerivedProperties( recs )
         if v == 'nil' then      -- to fix a previous bug
           v = nil
         end
-        if v ~= nil and f.cvt then
-          v = f.cvt( v )
+        if v ~= nil and field.cvt then
+          v = field.cvt( v )
         end
         photo:setPropertyForPlugin( _PLUGIN, id, v )
       end
